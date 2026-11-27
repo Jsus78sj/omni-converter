@@ -1,0 +1,62 @@
+name: Build Debug APK
+
+# المرحلة 0: بناء APK تلقائي عند كل Push إلى main أو تشغيل يدوي
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: بناء Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: جلب المستودع
+        uses: actions/checkout@v4
+
+      # pdfjs-dist v6 يشترط Node >= 22.13 (مع Node 20 تفشل الاختبارات عند الاستيراد)
+      - name: إعداد Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: إعداد Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Android SDK مثبّت مسبقاً على ubuntu-latest (ANDROID_HOME جاهز)
+
+      - name: تثبيت الاعتماديات
+        run: npm ci
+
+      - name: تشغيل اختبارات النواة (Vitest)
+        run: npm run test
+
+      - name: بناء واجهة الويب (Vite + TypeScript)
+        run: npm run build
+
+      - name: مزامنة Capacitor Android
+        run: npx cap sync android
+
+      - name: بناء Debug APK
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug --no-daemon
+
+      - name: رفع حزمة APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: omni-converter-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error

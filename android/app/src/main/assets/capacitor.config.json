@@ -1,0 +1,8 @@
+{
+	"appId": "com.omniconverter.app",
+	"appName": "أومني كونفرتر",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": false
+	}
+}

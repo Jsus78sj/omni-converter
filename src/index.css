@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* شريط تمرير رفيع متناسق مع الثيم الداكن */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-700;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  @apply bg-indigo-500/40;
+}

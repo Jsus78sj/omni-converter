@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# بناء الويب
+dist/
+
+# أندرويد (يُعاد توليدها في CI)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+
+# سجلات ونظام التشغيل
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">أومني كونفرتر</string>
+    <string name="title_activity_main">أومني كونفرتر</string>
+    <string name="package_name">com.omniconverter.app</string>
+    <string name="custom_url_scheme">com.omniconverter.app</string>
+</resources>
